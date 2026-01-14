@@ -1,7 +1,8 @@
-# capiship-project
+# retail-dashboard-app-capiship
 
 Capiship is a delivery platform designed exclusively for guests staying in Airbnbs located in Medellín, Colombia. Our goal is to provide quick, safe, and convenient access to local products — delivered directly to your door.
-🚀 Main Features
+
+## 🚀 Main Features
 
 📍 Delivery only to verified Airbnbs
 
@@ -13,28 +14,30 @@ Capiship is a delivery platform designed exclusively for guests staying in Airbn
 
 💬 Direct communication with the provider
 
-🎨 Brand Identity
+## 🎨 Brand Identity
 
 Our logo represents:
 
-Element Meaning
-🦫 Capybara Friendly character and Colombian wildlife icon
-⚡ Lightning bolt Speed and efficiency
-🐤 Small bird Kindness, positive vibe, and great service
+| Element | Meaning |
+|---------|---------|
+| 🦫 Capybara | Friendly character and Colombian wildlife icon |
+| ⚡ Lightning bolt | Speed and efficiency |
+| 🐤 Small bird | Kindness, positive vibe, and great service |
 
-Capiship = Fast delivery with good vibes 🌟
+**Capiship = Fast delivery with good vibes 🌟**
 
-🧩 Technologies Used
+## 🧩 Technologies Used
 
-HTML5
+- HTML5
+- CSS3
+- JavaScript
+- Git & GitHub
 
-CSS3
+Future improvements will include geolocation and online payments.
 
-Git & GitHub
+## 📂 Project Structure
 
-Future improvements will include geolocation and online payments
-
-📂 Project Structure
+```
 /
 ├── index.html
 ├── pages/
@@ -49,26 +52,29 @@ Future improvements will include geolocation and online payments
 │ └── icons/
 └── styles/
 └── style.css
+```
 
-🔧 Installation & Usage
+## 🔧 Installation & Usage
 
-Clone the repository
+1. Clone the repository
+   ```bash
+   git clone https://github.com/davidestebancruzsierra/retail-dashboard-app-capiship.git
+   ```
 
-git clone https://github.com/YOUR-USERNAME/capiship.git
+2. Open the project folder
+   ```bash
+   cd retail-dashboard-app-capiship
+   ```
 
-Open the project folder
-
-cd capiship
-
-Open index.html in your browser
+3. Open index.html in your browser
 
 Enjoy! 🛵💨
 
-✨ Author
+## ✨ Author
 
 David Cruz
 Web design, development & brand concept
 
-📄 License
+## 📄 License
 
 This is an educational project. Not authorized for commercial use without permission.
