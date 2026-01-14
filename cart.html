@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Capiship</title>
+  <meta name="description" content="Revisa tu carrito de compra y completa el checkout.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <!--CSS Link-->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/footer.css">
+
+  <style>
+    .cart-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    .cart-header {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 18px;
+      color: #666;
+    }
+
+    .empty-cart a {
+      color: #e74c3c;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cart-items {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 80px 1fr 80px 150px 50px;
+      gap: 15px;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .cart-item-info h4 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .cart-item-info p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .cart-item-quantity {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .cart-item-quantity button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .cart-item-quantity button:hover {
+      background: #f5f5f5;
+    }
+
+    .cart-item-quantity input {
+      width: 40px;
+      text-align: center;
+      border: 1px solid #ddd;
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    .cart-item-subtotal {
+      font-weight: 600;
+      color: #333;
+      text-align: right;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .btn-remove:hover {
+      color: #c0392b;
+    }
+
+    .cart-summary {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .cart-summary h3 {
+      margin: 0 0 15px 0;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .summary-row.total {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      padding: 12px;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+
+    .btn-checkout:hover {
+      background: #c0392b;
+    }
+
+    .btn-continue {
+      width: 100%;
+      padding: 10px;
+      background: white;
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .btn-continue:hover {
+      background: #e74c3c;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-item {
+        grid-template-columns: 70px 1fr;
+        gap: 10px;
+      }
+
+      .cart-item-quantity,
+      .cart-item-subtotal,
+      .btn-remove {
+        grid-column: 2;
+      }
+
+      .cart-summary {
+        position: static;
+      }
+    }
+
+    .notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #27ae60;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <!--Logo Box-->
+      <div class="nav-logo">
+        <a href="index.html" class="logo"><img src="assets/capiship-logo.png" alt="capiship-logo" width="140"
+            height="100"></a>
+      </div>
+      <!--Hamburguer Button-->
+      <button class="mobile-toggle" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <!--Main Menu-->
+      <div class="nav-center" id="main-nav">
+        <!--Menu Box-->
+        <nav class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li class="dropdown"> <a href="assistance.html" class="dropdown-link">Assistance</a>
+              <ul class="dropdown-menu">
+                <li><a href="assistance/food.html">Food & Restaurants</a></li>
+                <li><a href="assistance/pharmacy.html">Pharmacy & Wellness</a></li>
+                <li><a href="assistance/groceries.html">Groceries & Drinks</a></li>
+                <li><a href="assistance/travel.html">Travel Essentials</a></li>
+                <li><a href="assistance/souvenirs.html">Souvenirs & Drinks</a></li>
+                <li><a href="assistance/emergency.html">Emergency (I Forgot Something)</a></li>
+              </ul>
+            </li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="cart.html">Cart <span id="cart-count"
+                  style="background: #e74c3c; color: white; padding: 2px 6px; border-radius: 12px; font-size: 12px;"></span></a>
+            </li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </nav>
+        <!--Buttons Action Box-->
+        <div class="nav-actions">
+          <select class="language-selector" name="language" id="language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="cart-wrapper">
+      <h1 class="cart-header">🛒 Shopping Cart</h1>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-summary" id="cart-total"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-column footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/capiship-logo.png" alt="capiship-logo" width="140" height="100">
+        </a>
+        <p class="footer-slogan">From the city to your suite. Capiship, the delivery service for travelers.</p>
+      </div>
+      <div class="footer-column footer-links">
+        <h4 class="footer-title">Links</h4>
+        <ul class="footer-links underline-effect">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-column footer-social-media">
+        <h4 class="footer-title">Follow us on social media!</h4>
+        <div class="footer-social">
+          <a href="" aria-label="Facebook" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="" aria-label="Instagram" class="social-btn"><i class="fa-brands fa-square-instagram"></i></a>
+          <a href="" aria-label="Tiktok" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="footer-madeby">Made by <a href="https://github.com/davidestebancruzsierra" target="_blank">David
+            Cruz</a></p>
+        <p class="footer-hour"><strong>Hour:</strong> Mon-Sun 8:00am to 10:00pm</p>
+        <div class="footer-payments" role="group" aria-label="Payment methods">
+          <div class="pay-chip"><img src="assets/Visa.svg" alt="visa-logo"></div>
+          <div class="pay-chip"><img src="assets/Mastercard.svg" alt="mastercard-logo"></div>
+          <div class="pay-chip"><img src="assets/Amex.svg" alt="amex-logo"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script/script-header.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+
+</html>

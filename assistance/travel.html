@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel - Assistance</title>
+  <meta name="description"
+    content="Find essential travel items and accessories with our assistance services. Prepare for your journey with ease.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+
+  <!--CSS Link-->
+  <link rel="stylesheet" href="../styles/index.css">
+  <link rel="stylesheet" href="../styles/header.css">
+  <link rel="stylesheet" href="../styles/footer.css">
+  <link rel="stylesheet" href="../styles/categories.css">
+  <link rel="stylesheet" href="../styles/pricing.css">
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <!--Logo Box-->
+      <div class="nav-logo">
+        <a href="../index.html" class="logo"><img src="../assets/capiship-logo.png" alt="capiship-logo" width="140"
+            height="100"></a>
+      </div>
+      <!--Hamburguer Button-->
+      <button class="mobile-toggle" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <!--Main Menu-->
+      <div class="nav-center" id="main-nav">
+        <!--Menu Box-->
+        <nav class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../shop.html">Shop</a></li>
+            <li class="dropdown"> <a href="../assistance.html" class="dropdown-link">Assistance</a>
+              <ul class="dropdown-menu">
+                <li><a href="../assistance/food.html">Food & Restaurants</a></li>
+                <li><a href="../assistance/pharmacy.html">Pharmacy & Wellness</a></li>
+                <li><a href="../assistance/groceries.html">Groceries & Drinks</a></li>
+                <li><a href="../assistance/travel.html">Travel Essentials</a></li>
+                <li><a href="../assistance/souvenirs.html">Souvenirs & Drinks</a></li>
+                <li><a href="../assistance/emergency.html">Emergency (I Forgot Something)</a></li>
+              </ul>
+            </li>
+            <li><a href="../partners.html">Partners</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="../cart.html">Cart <span id="cart-count"
+                  style="background: #e74c3c; color: white; padding: 2px 6px; border-radius: 12px; font-size: 12px;"></span></a>
+            </li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../dashboard.html">Dashboard</a></li>
+          </ul>
+        </nav>
+        <!--Buttons Action Box-->
+        <div class="nav-actions">
+          <select class="language-selector" name="language" id="language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <a href="../signup.html" class="btn btn-secondary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="category-hero">
+      <div class="hero-content">
+        <div class="hero-image">
+          <svg class="hero-icon travel-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="95" fill="#de7c51" opacity="0.1" />
+            <g class="travel-animation">
+              <path d="M 60 110 L 70 70 Q 100 60 130 70 L 140 110 Z" fill="#de7c51" stroke="#c16a45" stroke-width="2" />
+              <circle cx="85" cy="90" r="5" fill="#c16a45" />
+              <circle cx="115" cy="90" r="5" fill="#c16a45" />
+              <path d="M 75 115 L 75 135 M 100 115 L 100 135 M 125 115 L 125 135" stroke="#c16a45" stroke-width="2"
+                stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <h1 class="title">Travel Essentials</h1>
+          <p class="description">Get quick access to travel must-haves, toiletries, and handy items.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="products-section">
+      <div class="products-header">
+        <h2 class="products-title">Forgot something for your trip? Don’t worry!
+        </h2>
+        <p class="products-subtitle">Fast delivery, anytime you need, straight to your door.</p>
+      </div>
+      <div class="cards" id="cards">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!--logo + slogan-->
+      <div class="footer-column footer-brand">
+        <a href="../index.html" class="footer-logo">
+          <img src="../assets/capiship-logo.png" alt="capiship-logo" width="140" height="100">
+        </a>
+        <p class="footer-slogan">From the city to your suite. Capiship, the delivery service for travelers.</p>
+      </div>
+      <!--footer links-->
+      <div class="footer-column footer-links">
+        <h4 class="footer-title">Links</h4>
+        <ul class="footer-links underline-effect">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../assistance.html">Assistance</a></li>
+          <li><a href="../partners.html">Partners</a></li>
+          <li><a href="../pricing.html">Pricing</a></li>
+          <li><a href="../faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <!--footer social media-->
+      <div class="footer-column footer-social-media">
+        <h4 class="footer-title">Follow us on social media!</h4>
+        <div class="footer-social">
+          <a href="" aria-label="Facebook" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="" aria-label="Instagram" class="social-btn"><i class="fa-brands fa-square-instagram"></i></a>
+          <a href="" aria-label="Tiktok" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <!--lower bar-->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="footer-madeby">Made by
+          <a href="https://github.com/davidestebancruzsierra" target="_blank">David Cruz</a>
+        </p>
+        <p class="footer-hour">
+          <strong>
+            Hour:
+          </strong>
+          Mon-Sun 8:00am to 10:00pm
+        </p>
+        <div class="footer-payments" role="group" aria-label="Payment methods">
+          <div class="pay-chip"><img src="../assets/Visa.svg" alt="visa-logo"></div>
+          <div class="pay-chip"><img src="../assets/Mastercard.svg" alt="mastercard-logo"></div>
+          <div class="pay-chip"><img src="../assets/Amex.svg" alt="amex-logo"></div>
+
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <script src="../script/script-header.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/cart.js"></script>
+  <script src="scripts/travel.js"></script>
+
+
+</body>
+
+</html>

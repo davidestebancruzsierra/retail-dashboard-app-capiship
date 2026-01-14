@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistance - Capiship</title>
+  <meta name="description"
+    content="This is the assistance page for Capiship. Find help and support for your vacation essentials in Medellín.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <!--CSS Link-->
+  <link rel="stylesheet" href="styles/index.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/assistance.css">
+  <link rel="stylesheet" href="styles/footer.css">
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <!--Logo Box-->
+      <div class="nav-logo">
+        <a href="index.html" class="logo"><img src="assets/capiship-logo.png" alt="capiship-logo" width="140"
+            height="100"></a>
+      </div>
+      <!--Hamburguer Button-->
+      <button class="mobile-toggle" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <!--Main Menu-->
+      <div class="nav-center" id="main-nav">
+        <!--Menu Box-->
+        <nav class="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li class="dropdown"> <a href="assistance.html" class="dropdown-link">Assistance</a>
+              <ul class="dropdown-menu">
+                <li><a href="assistance/food.html">Food & Restaurants</a></li>
+                <li><a href="assistance/pharmacy.html">Pharmacy & Wellness</a></li>
+                <li><a href="assistance/groceries.html">Groceries & Drinks</a></li>
+                <li><a href="assistance/travel.html">Travel Essentials</a></li>
+                <li><a href="assistance/souvenirs.html">Souvenirs & Drinks</a></li>
+                <li><a href="assistance/emergency.html">Emergency (I Forgot Something)</a></li>
+              </ul>
+            </li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="cart.html">Cart <span id="cart-count"
+                  style="background: #e74c3c; color: white; padding: 2px 6px; border-radius: 12px; font-size: 12px;"></span></a>
+            </li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+
+        </nav>
+        <!--Buttons Action Box-->
+        <div class="nav-actions">
+          <select class="language-selector" name="language" id="language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+          <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+  <main class="page-content">
+    <section class="assistance-section">
+      <div class="assistance-container">
+        <h1 class="assistance-title">Assistance Categories</h1>
+        <p class="assistance-subtitle">Choose the service you need during your stay in Medellín</p>
+
+        <!-- Categories -->
+        <div class="categories-grid">
+
+          <a href="assistance/food.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara6.png" alt="Food & Restaurants" />
+            </div>
+            <h3 class="category-name">Food & Restaurants</h3>
+            <p class="category-description">Delicious meals and restaurant recommendations</p>
+          </a>
+
+          <a href="assistance/pharmacy.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara2.png" alt="Pharmacy & Wellness" />
+            </div>
+            <h3 class="category-name">Pharmacy & Wellness</h3>
+            <p class="category-description">Medical supplies and health services</p>
+          </a>
+
+          <a href="assistance/groceries.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara4.png" alt="Groceries & Drinks" />
+            </div>
+            <h3 class="category-name">Groceries & Drinks</h3>
+            <p class="category-description">Fresh groceries and beverages delivered</p>
+          </a>
+
+          <a href="assistance/travel.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara1.png" alt="Travel Essentials" />
+            </div>
+            <h3 class="category-name">Travel Essentials</h3>
+            <p class="category-description">Everything you need for your journey</p>
+          </a>
+
+          <a href="assistance/souvenirs.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara3.png" alt="Souvenirs & Drinks" />
+            </div>
+            <h3 class="category-name">Souvenirs & Drinks</h3>
+            <p class="category-description">Local souvenirs and specialty drinks</p>
+          </a>
+
+          <a href="assistance/emergency.html" class="category-card">
+            <div class="category-image">
+              <img src="assets/capybara5.png" alt="Emergency" />
+            </div>
+            <h3 class="category-name">Emergency</h3>
+            <p class="category-description">I Forgot Something - Quick help!</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!--logo + slogan-->
+      <div class="footer-column footer-brand">
+        <a href="index.html" class="footer-logo">
+          <img src="assets/capiship-logo.png" alt="capiship-logo" width="140" height="100">
+        </a>
+        <p class="footer-slogan">From the city to your suite. Capiship, the delivery service for travelers.</p>
+      </div>
+      <!--footer links-->
+      <div class="footer-column footer-links">
+        <h4 class="footer-title">Links</h4>
+        <ul class="footer-links underline-effect">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="assistance.html">Assistance</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <!--footer social media-->
+      <div class="footer-column footer-social-media">
+        <h4 class="footer-title">Follow us on social media!</h4>
+        <div class="footer-social">
+          <a href="" aria-label="Facebook" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+          <a href="" aria-label="Instagram" class="social-btn"><i class="fa-brands fa-square-instagram"></i></a>
+          <a href="" aria-label="Tiktok" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+    </div>
+    <!--lower bar-->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p class="footer-madeby">Made by
+          <a href="https://github.com/davidestebancruzsierra" target="_blank">David Cruz</a>
+        </p>
+        <p class="footer-hour">
+          <strong>
+            Hour:
+          </strong>
+          Mon-Sun 8:00am to 10:00pm
+        </p>
+        <div class="footer-payments" role="group" aria-label="Payment methods">
+          <div class="pay-chip"><img src="assets/Visa.svg" alt="visa-logo"></div>
+          <div class="pay-chip"><img src="assets/Mastercard.svg" alt="mastercard-logo"></div>
+          <div class="pay-chip"><img src="assets/Amex.svg" alt="amex-logo"></div>
+
+        </div>
+      </div>
+    </div>
+
+  </footer>
+  <script src="script/script-header.js"></script>
+
+</body>
+
+</html>

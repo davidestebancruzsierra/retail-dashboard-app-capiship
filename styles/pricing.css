@@ -1,0 +1,338 @@
+:root {
+  --text: #2f3b56;
+  --muted: #8b96a8;
+  --pill: #de7c51;
+  --pill-active: #c16a45;
+  --card-bg: #e8edf0;
+  --img-bg: #dde4e8;
+  --white: #ffffff;
+  --border: #e7ebf0;
+  --shadow: 0 10px 25px rgba(16, 24, 40, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background: #fff;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 34px 18px 40px;
+  text-align: center;
+}
+
+.prices {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 6px 0 18px;
+  font-size: clamp(22px, 3.2vw, 34px);
+  line-height: 1.15;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Tabs Container */
+.tabs-container {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 2px 18px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 10px;
+}
+.tabs-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tab Buttons */
+.tab {
+  border: 0;
+  background: var(--pill);
+  color: rgba(255, 255, 255, 0.55);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  outline: none;
+  min-width: 150px;
+  position: relative;
+}
+
+.tab[aria-selected="true"],
+.tab.active {
+  background: var(--pill-active);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.tab:hover:not([aria-selected="true"]):not(.active) {
+  background: #c9ced8;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tab:focus-visible {
+  box-shadow: 0 0 0 3px rgba(110, 118, 136, 0.25);
+}
+
+/* active tab */
+.tab[aria-selected="true"]::after,
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--pill-active);
+  border-radius: 2px;
+}
+
+/* Cards Container */
+.cards {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 0 10px;
+}
+
+/* Mobile slider */
+@media (max-width: 760px) {
+  .tabs-container {
+    justify-content: flex-start;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cards {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 10px 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Individual Card */
+.card {
+  width: 290px;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 14px;
+  position: relative;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 18px rgba(16, 24, 40, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 760px) {
+  .card {
+    flex: 0 0 82%;
+    max-width: 330px;
+    scroll-snap-align: start;
+  }
+}
+
+.cardTop {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 14px 64px 14px 14px;
+  text-align: left;
+  position: relative;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.productName {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+  color: var(--text);
+}
+
+.productType {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.priceBox {
+  text-align: right;
+  min-width: 58px;
+}
+
+.price {
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.cartBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--pill-active);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.12s ease;
+  z-index: 2;
+}
+
+.cartBtn:hover {
+  transform: translateY(-1px) scale(1.05);
+  filter: brightness(1.1);
+}
+
+.cartBtn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.cartBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(110, 118, 136, 0.25), var(--shadow);
+}
+
+.cartBtn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.imgBox {
+  margin-top: 14px;
+  height: 175px;
+  border-radius: 24px;
+  background: var(--img-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(47, 59, 86, 0.45);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  user-select: none;
+  overflow: hidden;
+}
+
+.imgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .imgBox img {
+  transform: scale(1.05);
+}
+
+.tab:focus {
+  outline: 2px solid var(--pill-active);
+  outline-offset: 2px;
+}
+
+.card:focus-within {
+  outline: 2px solid var(--pill-active);
+  outline-offset: 2px;
+}
+
+/* Smooth transition cards */
+.cards {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.8;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tab {
+    min-width: 130px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .card {
+    width: 260px;
+  }
+
+  .cardTop {
+    padding: 12px 60px 12px 12px;
+  }
+
+  .cartBtn {
+    width: 40px;
+    height: 40px;
+    top: 14px;
+    right: 14px;
+  }
+
+  .imgBox {
+    height: 150px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cards {
+    justify-content: center;
+    gap: 24px;
+  }
+}
