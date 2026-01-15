@@ -138,7 +138,7 @@ async function createProduct(productData) {
 async function updateProduct(id, productData) {
   try {
     const res = await fetch(`${API_URL}/products/${id}`, {
-      method: "PUT",
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
